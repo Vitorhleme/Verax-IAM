@@ -14,34 +14,34 @@
         <q-list padding>
           <q-item clickable v-ripple :active="true" class="nav-item active-item">
             <q-item-section avatar>
-              <q-icon name="o_dashboard" />
+              <!-- ÍCONE CORRIGIDO -->
+              <q-icon name="dashboard" />
             </q-item-section>
-            <q-item-section>
-              Hub
-            </q-item-section>
+            <q-item-section> Hub </q-item-section>
           </q-item>
 
           <q-item clickable v-ripple class="nav-item">
             <q-item-section avatar>
-              <q-icon name="o_directions_car" />
+              <!-- ÍCONE CORRIGIDO -->
+              <q-icon name="directions_car" />
             </q-item-section>
-            <q-item-section>
-              TruCar
-            </q-item-section>
+            <q-item-section> TruCar </q-item-section>
           </q-item>
 
           <q-item clickable v-ripple class="nav-item">
             <q-item-section avatar>
-              <q-icon name="o_contacts" />
+              <!-- ÍCONE CORRIGIDO -->
+              <q-icon name="contacts" />
             </q-item-section>
             <q-item-section class="flex items-center no-wrap">
               CRM <q-badge color="orange" class="q-ml-sm">Breve</q-badge>
             </q-item-section>
           </q-item>
 
-           <q-item clickable v-ripple class="nav-item">
+          <q-item clickable v-ripple class="nav-item">
             <q-item-section avatar>
-              <q-icon name="o_groups" />
+              <!-- ÍCONE CORRIGIDO -->
+              <q-icon name="groups" />
             </q-item-section>
             <q-item-section class="flex items-center no-wrap">
               RH <q-badge color="orange" class="q-ml-sm">Breve</q-badge>
@@ -50,16 +50,38 @@
         </q-list>
       </q-scroll-area>
 
-       <div class="absolute-bottom q-pa-sm" style="border-top: 1px solid #2d2d4a;">
+      <!-- SEÇÃO DO USUÁRIO MELHORADA -->
+      <div class="absolute-bottom user-profile-section">
         <q-item>
           <q-item-section avatar>
             <q-avatar size="40px">
-              <img src="https://i.pravatar.cc/150?u=a042581f4e29026704d">
+              <img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" />
             </q-avatar>
           </q-item-section>
           <q-item-section>
-            <q-item-label>{{ authStore.user?.full_name }}</q-item-label>
-            <q-item-label caption class="text-grey-6">{{ authStore.user?.organization.name }}</q-item-label>
+            <q-item-label class="text-weight-medium">{{ authStore.user?.full_name }}</q-item-label>
+            <q-item-label caption class="text-grey-6">{{
+              authStore.user?.organization.name
+            }}</q-item-label>
+          </q-item-section>
+          <q-item-section side>
+             <q-btn flat round dense icon="more_vert">
+                <!-- MENU DO USUÁRIO -->
+                <q-menu anchor="top right" self="top left" dark>
+                  <q-list dense style="min-width: 100px">
+                    <q-item clickable v-close-popup>
+                      <q-item-section>Perfil</q-item-section>
+                    </q-item>
+                    <q-item clickable v-close-popup>
+                      <q-item-section>Configurações</q-item-section>
+                    </q-item>
+                    <q-separator />
+                    <q-item clickable v-close-popup @click="authStore.logout()">
+                      <q-item-section class="text-red-4">Sair</q-item-section>
+                    </q-item>
+                  </q-list>
+                </q-menu>
+              </q-btn>
           </q-item-section>
         </q-item>
       </div>
@@ -67,39 +89,30 @@
 
     <q-header class="bg-dark-header q-py-sm">
       <q-toolbar>
-        <q-btn
-          flat
-          dense
-          round
-          icon="menu"
-          aria-label="Menu"
-          @click="toggleLeftDrawer"
-        />
+        <q-btn flat dense round icon="menu" aria-label="Menu" @click="toggleLeftDrawer" />
 
-        <q-toolbar-title>
-          Dashboard Geral
-        </q-toolbar-title>
+        <q-toolbar-title> Dashboard Geral </q-toolbar-title>
 
         <q-space />
 
         <div class="q-gutter-sm row items-center no-wrap">
-          <q-btn round dense flat icon="o_notifications">
-            <q-badge color="orange" floating transparent>
-              4
-            </q-badge>
+          <!-- ÍCONE CORRIGIDO -->
+          <q-btn round dense flat icon="notifications">
+            <q-badge color="orange" floating transparent> 4 </q-badge>
+             <q-tooltip>Notificações</q-tooltip>
           </q-btn>
-          <q-btn round flat @click="authStore.logout()">
-            <q-avatar size="26px">
-              <q-icon name="o_logout" />
-            </q-avatar>
-            <q-tooltip>Sair</q-tooltip>
-          </q-btn>
+          <!-- Botão de logout movido para o menu do perfil -->
         </div>
       </q-toolbar>
     </q-header>
 
     <q-page-container>
-      <router-view />
+      <!-- TRANSIÇÃO DE PÁGINA -->
+      <router-view v-slot="{ Component }">
+        <transition appear enter-active-class="animated fadeIn" leave-active-class="animated fadeOut">
+          <component :is="Component" />
+        </transition>
+      </router-view>
     </q-page-container>
   </q-layout>
 </template>
@@ -138,12 +151,24 @@ function toggleLeftDrawer() {
 }
 .nav-item {
   color: #bdc3c7;
-  &.active-item, &:hover {
+  border-radius: 8px;
+  margin: 4px 10px; // Espaçamento entre os itens
+  &.active-item {
     color: white;
-    background: #8e44ad;
+    // Gradiente sutil para o item ativo, combinando com o logo
+    background: linear-gradient(90deg, #8e44ad, #3498db);
+  }
+   &:hover {
+    background-color: #2d2d4a;
   }
   .q-item__section--avatar {
     min-width: 40px;
   }
 }
+
+.user-profile-section {
+  border-top: 1px solid #2d2d4a;
+  background-color: #1e1e2f; // Mantém a cor de fundo consistente
+}
 </style>
+

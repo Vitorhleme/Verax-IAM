@@ -7,7 +7,7 @@ import type { Router } from 'vue-router';
 // A declaração do router para o Pinia é necessária para o logout
 declare module 'pinia' {
   export interface PiniaCustomProperties {
-    router: Router;
+    routes: Router;
   }
 }
 

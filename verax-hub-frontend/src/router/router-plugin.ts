@@ -5,7 +5,7 @@ import type { Router } from 'vue-router';
 // Estendemos a interface do Pinia para que o TypeScript saiba que `this.router` existe
 declare module 'pinia' {
   export interface PiniaCustomProperties {
-    router: Router;
+    routes: Router;
   }
 }
 
