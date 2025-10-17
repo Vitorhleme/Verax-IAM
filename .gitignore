@@ -1,0 +1,91 @@
+--- Arquivo .gitignore para o Ecossistema Verax ---
+
+Arquivos de Sistema Operacional e Editores
+
+##################################################
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+Configurações de IDEs (permite compartilhar configurações úteis)
+
+.idea/
+.vscode/
+!/.vscode/settings.json
+!/.vscode/extensions.json
+!/.vscode/launch.json
+
+Dependências e Artefatos de Python (Backend)
+
+##################################################
+
+Ambientes virtuais
+
+.env
+venv/
+env/
+.venv/
+
+Cache e arquivos compilados do Python
+
+pycache/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+Arquivos gerados pelo pip
+
+pip-log.txt
+pip-delete-this-directory.txt
+*.egg-info/
+.eggs/
+
+Dependências e Artefatos de Node.js (Frontend - Vue/Quasar)
+
+##################################################
+
+Pasta de dependências
+
+node_modules/
+
+Logs
+
+npm-debug.log*
+yarn-error.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+Pastas de build geradas pelo Quasar/Vue
+
+dist/
+dist-ssr/
+dist-pwa/
+dist-cordova/
+dist-electron/
+.quasar/
+
+Arquivos de cache e temporários
+
+.npm/
+.yarn/cache
+.pnpm-store/
+
+Informações Sensíveis e Configurações Locais
+
+##################################################
+
+Nunca comitar arquivos de ambiente!
+
+.env
+.env.*
+!.env.example
+!.env.test
+
+Chaves SSH e certificados
+
+*.pem
+*.key
